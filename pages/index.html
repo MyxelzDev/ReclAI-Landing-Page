@@ -2,14 +2,13 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ReclAI - Plataforma inteligente de gestión y estructuración de reclamos con IA Multimodal bajo normativa INDECOPI.">
+  <meta name="description" content="ReclAI - Plataforma inteligente de gestión y estructuración de reclamos con IA Multimodal bajo normativa INDECOPI (Ley N° 29571).">
   <title>ReclAI | Transformamos tu frustración en soluciones rápidas</title>
-  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2309846a'/><path d='M16 6l2.6 6.8L25 15l-6.4 2.2L16 24l-2.6-6.8L7 15l6.4-2.2z' fill='white'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -18,409 +17,459 @@
   <header class="navbar">
     <div class="container nav-container">
       <a href="#inicio" class="brand" aria-label="Inicio ReclAI">
-        <span class="brand-icon" aria-hidden="true">✦</span>
-        <span class="brand-name">ReclAI</span>
+        <span class="brand-logo-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+          </svg>
+        </span>
+        <span class="brand-name">Recl<span class="text-teal">AI</span></span>
       </a>
 
       <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false">
-        ☰
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
       </button>
 
       <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
         <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Sobre ReclAI</a>
         <a href="#como-funciona">Cómo funciona</a>
-        <a href="#workspace-demo">Demo Interactiva</a>
-        <a href="#consulta-rapida">Seguimiento</a>
-        <a href="#faq">FAQ</a>
+        <a href="#beneficios">Soluciones B2B2C</a>
+        <a href="#faq">Preguntas Frecuentes</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="quickRoleToggle" title="Cambiar entre vista Consumidor y Empresa">
-          Cambiar a Portal Empresa
-        </button>
+        <a href="plataforma.html" class="btn btn-primary btn-sm">
+          <span>Ir a Plataforma</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section id="inicio" class="hero-section">
-      <div class="container hero-container">
-        <span class="pill-badge">✦ IA Multimodal · Cero fricción</span>
-        <h1>Transformamos tu frustración en soluciones rápidas</h1>
-        <p class="hero-subtitle">
-          Cuéntanos qué pasó con una nota de voz, texto libre o una foto. Sin formularios rígidos ni lenguaje legal complicado.
-        </p>
+    <section id="inicio" class="landing-hero">
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
 
-        <div class="search-card" role="search">
-          <label for="companySearchInput" class="sr-only">Buscar empresa para reclamar</label>
-          <div class="search-input-group">
-            <span class="search-icon" aria-hidden="true">🔍</span>
-            <input
-              type="text"
-              id="companySearchInput"
-              placeholder="Ingresa el nombre de la empresa (Ej. El Rey de la Papa)..."
-              autocomplete="off"
-              aria-describedby="searchHint"
-            >
-            <button type="button" class="btn btn-primary" id="searchBtn">Buscar</button>
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>LegalTech Peruana · Normativa INDECOPI (Ley N° 29571)</span>
           </div>
-          <small id="searchHint" class="helper-text">Ingresa al menos 3 caracteres para filtrar empresas afiliadas.</small>
 
-          <div id="companyResults" class="company-results" aria-live="polite"></div>
+          <h1 class="hero-title">
+            Cuéntanos qué pasó con <span class="hero-highlight">voz, texto o foto.</span> Nosotros lo formalizamos en segundos.
+          </h1>
 
-          <div class="unregistered-cta">
-            <span>¿No encuentras la empresa?</span>
-            <button type="button" class="link-btn" id="openUnregisteredModal">
-              Registra un reclamo a una empresa nueva +
-            </button>
+          <p class="hero-description">
+            Eliminamos los formularios rígidos y la burocracia. Nuestra Inteligencia Artificial Multimodal estructura tu reclamo con respaldo legal y controla el plazo máximo de respuesta de <strong>15 días hábiles</strong>.
+          </p>
+
+          <div class="hero-feature-pills">
+            <div class="hero-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              </svg>
+              <span>Transcripción de Voz + OCR</span>
+            </div>
+            <div class="hero-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Constancia PDF Oficial</span>
+            </div>
+            <div class="hero-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Semáforo SLA 15 Días</span>
+            </div>
           </div>
+
+          <p class="hero-legal-note">
+            *Servicio 100% gratuito para consumidores. Al completar el registro ingresarás directamente al entorno interactivo B2C y B2B de ReclAI.
+          </p>
         </div>
 
-        <div class="trust-bar">
-          <span>✔ Cumple normativa INDECOPI (Ley N° 29571)</span>
-          <span>⏱ Respuesta máx. 15 días hábiles</span>
-          <span>🔒 Datos protegidos</span>
-        </div>
-      </div>
-    </section>
+        <div class="hero-card-wrapper">
+          <div class="hero-form-card">
+            <div class="form-card-header">
+              <h2>Empieza tu gestión aquí</h2>
+              <p>Completa tus datos para acceder de inmediato a la plataforma</p>
+            </div>
 
-    <section id="workspace-demo" class="workspace-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Plataforma Funcional ReclAI (Demo B2B2C)</h2>
-            <p>Prueba el flujo completo: registra un reclamo multimodal como cliente y gestiónalo con IA como empresa.</p>
-          </div>
-
-          <div class="portal-switcher" role="tablist" aria-label="Selector de Portal">
-            <button type="button" role="tab" aria-selected="true" class="switch-tab active" data-portal="b2c" id="tabB2C">
-              👤 Portal Cliente (B2C)
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="switch-tab" data-portal="b2b" id="tabB2B">
-              🏢 Portal Empresa (B2B)
-            </button>
-          </div>
-        </div>
-
-        <div id="portalB2C" class="portal-view active">
-          <div class="subnav-tabs">
-            <button type="button" class="subtab active" data-b2c-view="chat">💬 Nuevo Reclamo (Chatbot IA)</button>
-            <button type="button" class="subtab" data-b2c-view="mis-reclamos">📋 Mis Reclamos y Seguimiento</button>
-          </div>
-
-          <div id="b2cChatView" class="app-window chat-layout">
-            <div class="app-topbar">
-              <div class="ticket-badge-group">
-                <strong id="activeDraftCode">#REC-2026-012</strong>
-                <button type="button" class="btn-icon" id="copyCodeBtn" aria-label="Copiar código de ticket" title="Copiar código">📋</button>
-                <span class="meta-tag" id="selectedCompanyLabel">Empresa: El Rey de la Papa S.A.C.</span>
+            <form id="heroLeadForm" novalidate>
+              <div class="form-row-2">
+                <div class="input-group">
+                  <label for="leadNombre">Nombre *</label>
+                  <input type="text" id="leadNombre" name="nombre" placeholder="Ej. Valeria" required>
+                </div>
+                <div class="input-group">
+                  <label for="leadApellidos">Apellidos *</label>
+                  <input type="text" id="leadApellidos" name="apellidos" placeholder="Ej. Quispe Ramos" required>
+                </div>
               </div>
-              <button type="button" class="btn btn-sm btn-outline" id="resetChatBtn">Reiniciar chat</button>
-            </div>
 
-            <div class="chat-messages" id="chatMessages" aria-live="polite">
-            </div>
-
-            <div class="voice-bar hidden" id="voiceRecordingBar">
-              <span class="rec-dot">● Grabando <span id="recTimer">0:04</span></span>
-              <span class="rec-wave" aria-hidden="true">ıllılılıllıılıllı</span>
-              <div class="voice-actions">
-                <button type="button" class="btn btn-sm btn-primary" id="sendVoiceBtn">Transcribir audio</button>
-                <button type="button" class="btn-icon" id="cancelVoiceBtn" aria-label="Cancelar grabación">✕</button>
+              <div class="form-row-2">
+                <div class="input-group">
+                  <label for="leadDni">DNI (8 dígitos) *</label>
+                  <input type="text" id="leadDni" name="dni" inputmode="numeric" maxlength="8" placeholder="74859612" required>
+                </div>
+                <div class="input-group">
+                  <label for="leadCelular">Celular (9 dígitos) *</label>
+                  <input type="tel" id="leadCelular" name="celular" inputmode="numeric" maxlength="9" placeholder="987654321" required>
+                </div>
               </div>
-            </div>
 
-            <div class="chat-quick-actions">
-              <button type="button" class="chip-btn" id="simulateOcrBtn">📎 Adjuntar Boleta (Demo OCR)</button>
-              <button type="button" class="chip-btn" id="openPrecloseBtn">✅ Revisar Precierre y Enviar</button>
-            </div>
+              <div class="form-row-2">
+                <div class="input-group">
+                  <label for="leadEmail">Correo electrónico *</label>
+                  <input type="email" id="leadEmail" name="email" placeholder="valeria@correo.com" required>
+                </div>
+                <div class="input-group">
+                  <label for="leadPerfil">Tu perfil *</label>
+                  <select id="leadPerfil" name="perfil" required>
+                    <option value="">Selecciona perfil...</option>
+                    <option value="b2c">Consumidor (Registrar Reclamo)</option>
+                    <option value="b2b">Empresa (Panel Gestor B2B)</option>
+                  </select>
+                </div>
+              </div>
 
-            <form class="chat-input-form" id="chatForm">
-              <label for="chatInput" class="sr-only">Escribe tu mensaje o reclamo</label>
-              <input type="text" id="chatInput" placeholder="Escribe tu mensaje o graba una nota de voz..." required>
-              <button type="button" class="btn-touch" id="toggleVoiceBtn" aria-label="Grabar nota de voz" title="Grabar nota de voz">🎤</button>
-              <button type="submit" class="btn btn-primary btn-touch" aria-label="Enviar mensaje">➤</button>
+              <div class="input-group">
+                <label for="leadEmpresa">Empresa a reclamar o Razón Social <span class="optional-tag">(Opcional)</span></label>
+                <input type="text" id="leadEmpresa" name="empresa" placeholder="Ej. El Rey de la Papa S.A.C.">
+              </div>
+
+              <div class="form-row-2">
+                <div class="input-group">
+                  <label for="leadCanal">Canal preferido *</label>
+                  <select id="leadCanal" name="canal" required>
+                    <option value="">Selecciona canal...</option>
+                    <option value="chat">Chatbot IA (Voz / Texto / OCR)</option>
+                    <option value="form">Formulario Guiado Paso a Paso</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label for="leadDistrito">Ciudad o Región *</label>
+                  <select id="leadDistrito" name="distrito" required>
+                    <option value="">Selecciona ciudad...</option>
+                    <option value="Lima Metropolitana">Lima Metropolitana</option>
+                    <option value="Arequipa">Arequipa</option>
+                    <option value="Trujillo">Trujillo</option>
+                    <option value="Cusco">Cusco</option>
+                    <option value="Otra provincia">Otra provincia del Perú</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="checkbox-stack">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="leadTerms" required>
+                  <span>
+                    Autorizo el tratamiento de mis datos personales para gestionar mi solicitud conforme a la <strong>Ley N° 29733</strong> y normativa INDECOPI.*
+                  </span>
+                </label>
+
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="leadNotif">
+                  <span>
+                    Deseo recibir alertas de estado y mi constancia oficial en PDF por WhatsApp y correo electrónico.
+                  </span>
+                </label>
+              </div>
+
+              <div id="leadFormError" class="form-alert hidden" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary btn-lg full-width">
+                <span>Continuar a la Plataforma</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
             </form>
           </div>
-
-          <div id="b2cMisReclamosView" class="app-window hidden">
-            <div class="app-topbar">
-              <div>
-                <h3>Mis Reclamos</h3>
-                <p class="text-muted">Sigue el estado de tus casos en tiempo real, sin términos legales complicados.</p>
-              </div>
-              <div class="filter-inline">
-                <label for="b2cSearchFilter" class="sr-only">Filtrar mis reclamos</label>
-                <input type="text" id="b2cSearchFilter" placeholder="Buscar por código o empresa...">
-              </div>
-            </div>
-
-            <div class="timeline-card" id="featuredTimelineCard">
-            </div>
-
-            <div id="b2cTicketList" class="ticket-cards-grid">
-            </div>
-          </div>
-        </div>
-
-        <div id="portalB2B" class="portal-view hidden">
-          <div id="b2bInboxView" class="app-window">
-            <div class="app-topbar">
-              <div>
-                <h3>Bandeja de reclamos</h3>
-                <p class="text-muted">Priorizados por riesgo de vencimiento SLA — Plazo legal INDECOPI: 15 días hábiles</p>
-              </div>
-            </div>
-
-            <div class="kpi-grid">
-              <div class="kpi-card kpi-red">
-                <span class="kpi-label">Críticos (≤ 3 días)</span>
-                <strong class="kpi-value" id="kpiCritical">0</strong>
-              </div>
-              <div class="kpi-card kpi-amber">
-                <span class="kpi-label">Por vencer (4–7 días)</span>
-                <strong class="kpi-value" id="kpiWarning">0</strong>
-              </div>
-              <div class="kpi-card kpi-green">
-                <span class="kpi-label">En plazo (≥ 8 días)</span>
-                <strong class="kpi-value" id="kpiSafe">0</strong>
-              </div>
-              <div class="kpi-card kpi-neutral">
-                <span class="kpi-label">Total abiertos</span>
-                <strong class="kpi-value" id="kpiTotal">0</strong>
-              </div>
-            </div>
-
-            <div class="inbox-filters">
-              <div class="filter-group">
-                <label for="b2bSearchInput" class="sr-only">Buscar por ID o cliente</label>
-                <input type="text" id="b2bSearchInput" placeholder="Buscar por ID, cliente...">
-              </div>
-              <div class="filter-group">
-                <label for="b2bRiskFilter">Riesgo SLA:</label>
-                <select id="b2bRiskFilter">
-                  <option value="all">Todos</option>
-                  <option value="critical">⚠ Críticos (≤ 3 días)</option>
-                  <option value="warning">⏳ Por vencer (4–7 días)</option>
-                  <option value="safe">✔ En plazo (≥ 8 días)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="table-responsive">
-              <table class="b2b-table">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Cliente</th>
-                    <th>Categoría (IA)</th>
-                    <th>Frustración (IA)</th>
-                    <th>SLA / Días restantes</th>
-                    <th>Estado</th>
-                    <th>Acción</th>
-                  </tr>
-                </thead>
-                <tbody id="b2bTableBody">
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div id="b2bDetailView" class="app-window hidden">
-            <div class="app-topbar">
-              <div class="detail-header-left">
-                <button type="button" class="btn btn-outline btn-sm" id="backToInboxBtn">← Bandeja</button>
-                <div>
-                  <h3 id="detailTicketTitle">Reclamo #REC-2026-001</h3>
-                  <small class="text-muted" id="detailTicketMeta">Valeria Quispe · Canal: Chat IA</small>
-                </div>
-              </div>
-              <div class="detail-badges" id="detailTopBadges"></div>
-            </div>
-
-            <div class="b2b-three-col">
-              <!-- Columna 1: Análisis IA -->
-              <div class="detail-col">
-                <div class="col-heading">
-                  <h4>✦ Análisis IA</h4>
-                  <span class="pill-tag">Generado por IA</span>
-                </div>
-
-                <div class="sub-card">
-                  <h5>RESUMEN OBJETIVO</h5>
-                  <ul class="summary-list" id="detailSummaryList"></ul>
-                </div>
-
-                <div class="sub-card">
-                  <h5>PRETENSIÓN DEL CLIENTE</h5>
-                  <span class="claim-badge" id="detailClaimType">Devolución de dinero</span>
-                </div>
-
-                <div class="sub-card">
-                  <h5>MONTO INVOLUCRADO</h5>
-                  <p class="amount-display" id="detailAmount">S/ 350.00</p>
-                  <small class="text-muted">Extraído automáticamente por OCR/NLP</small>
-                </div>
-
-                <div class="sub-card">
-                  <h5>CLASIFICACIÓN AUTOMÁTICA</h5>
-                  <div class="meta-row"><span>Categoría:</span><strong id="detailCategory">Logística - Entregas</strong></div>
-                  <div class="meta-row"><span>Sentimiento:</span><span id="detailSentimentBadge"></span></div>
-                  <div class="meta-row"><span>Confianza IA:</span><strong class="text-teal">94%</strong></div>
-                </div>
-              </div>
-
-              <div class="detail-col">
-                <div class="col-heading">
-                  <h4>📄 Evidencia e Historial</h4>
-                </div>
-
-                <button type="button" class="btn btn-outline full-width" id="viewOriginalChatBtn">
-                  Ver Chat Original
-                </button>
-
-                <div class="sub-card">
-                  <h5>EVIDENCIA ADJUNTA (OCR VALIDADO)</h5>
-                  <div class="receipt-preview">
-                    <strong id="receiptStore">EL REY DE LA PAPA S.A.C.</strong>
-                    <span>RUC 20512345678 · Boleta Electrónica</span>
-                    <hr>
-                    <div class="meta-row"><span>Detalle pedido:</span><span id="receiptItem">Combo + Envío</span></div>
-                    <div class="meta-row"><strong>TOTAL:</strong><strong id="receiptTotal">S/ 350.00</strong></div>
-                  </div>
-                </div>
-
-                <div class="sub-card">
-                  <h5>HISTORIAL DEL CASO</h5>
-                  <ul class="audit-timeline" id="detailHistoryList"></ul>
-                </div>
-              </div>
-
-              <div class="detail-col">
-                <div class="col-heading">
-                  <h4>✦ Asistente de Respuesta</h4>
-                  <div class="tone-selector">
-                    <label for="responseToneSelect">Tono:</label>
-                    <select id="responseToneSelect">
-                      <option value="empatico">Empático</option>
-                      <option value="formal">Formal</option>
-                      <option value="legal">Técnico-Legal</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="draft-box">
-                  <div class="draft-header">
-                    <span class="text-teal">✦ Borrador generado por IA</span>
-                    <button type="button" class="link-btn" id="regenerateDraftBtn">↻ Regenerar</button>
-                  </div>
-                  <label for="aiDraftTextarea" class="sr-only">Editor de respuesta oficial</label>
-                  <textarea id="aiDraftTextarea" rows="11"></textarea>
-                </div>
-
-                <button type="button" class="btn btn-primary full-width btn-lg" id="sendOfficialResponseBtn">
-                  Enviar Respuesta Oficial y Cerrar Caso
-                </button>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <section id="como-funciona" class="info-section">
+    <section class="conversion-strip">
+      <div class="container conversion-inner">
+        <div class="conversion-text">
+          <span class="eyebrow-sm">PLATAFORMA INTELIGENTE B2B2C</span>
+          <h2>¿Prefieres explorar directamente el prototipo funcional?</h2>
+          <p>Accede sin registro previo para probar el chatbot multimodal, la extracción OCR de boletas y la bandeja semaforizada para empresas.</p>
+        </div>
+        <div class="conversion-actions">
+          <a href="plataforma.html" class="btn btn-primary btn-lg">Probar Portal Cliente</a>
+          <a href="plataforma.html?portal=b2b" class="btn btn-outline btn-lg">Probar Portal Empresa</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="section-block">
       <div class="container">
-        <div class="section-center-header">
-          <h2>¿Cómo funciona ReclAI?</h2>
-          <p>Eliminamos la barrera entre la molestia del cliente y la operación de la empresa.</p>
+        <div class="section-header-center">
+          <span class="section-badge">Sobre Nuestra Startup</span>
+          <h2>Transformamos la frustración en acuerdos rápidos</h2>
+          <p>
+            ReclAI es una plataforma tecnológica peruana impulsada por <strong>Inteligencia Artificial Multimodal</strong> que reduce la fricción entre consumidores y empresas en la gestión de quejas y reclamos.
+          </p>
         </div>
-        <div class="steps-grid">
-          <article class="info-card">
-            <span class="step-num">1</span>
-            <h3>Expresión Natural</h3>
-            <p>El cliente relata su problema mediante audio, texto libre o foto de su comprobante sin llenar formularios largos.</p>
+
+        <div class="cards-grid-3">
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+              </svg>
+            </div>
+            <h3>Nuestra Misión</h3>
+            <p>
+              Convertir el relato cotidiano y emocional del consumidor en información estructurada, objetiva y accionable, acelerando soluciones justas sin procesos engorrosos.
+            </p>
           </article>
-          <article class="info-card">
-            <span class="step-num">2</span>
-            <h3>Estructuración con IA</h3>
-            <p>Nuestro motor multimodal transcribe, filtra la carga emocional y extrae hechos, pretensión y monto en segundos.</p>
+
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+              </svg>
+            </div>
+            <h3>Respaldo Legal INDECOPI</h3>
+            <p>
+              Cumplimos con el Código de Protección y Defensa del Consumidor (<strong>Ley N° 29571</strong>), automatizando el cómputo del plazo máximo de <strong>15 días hábiles</strong> para evitar multas de hasta 450 UIT.
+            </p>
           </article>
-          <article class="info-card">
-            <span class="step-num">3</span>
-            <h3>Resolución y SLA Legal</h3>
-            <p>La empresa recibe el ticket semaforizado bajo el plazo de 15 días hábiles de INDECOPI con un borrador de respuesta empático.</p>
+
+          <article class="feature-card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+              </svg>
+            </div>
+            <h3>Ingeniería UPC</h3>
+            <p>
+              Diseñado por estudiantes de Ingeniería de Sistemas de Información de la UPC, integrando procesamiento de lenguaje natural (NLP), visión por computadora (OCR) y diseño centrado en el usuario (HCI).
+            </p>
+          </article>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-strip-item">
+            <strong>-40%</strong>
+            <span>Tiempo medio de análisis operativo (AHT)</span>
+          </div>
+          <div class="kpi-strip-item">
+            <strong>15 días</strong>
+            <span>Control automático de plazo legal INDECOPI</span>
+          </div>
+          <div class="kpi-strip-item">
+            <strong>&lt; 2 min</strong>
+            <span>Tiempo promedio de registro para el cliente</span>
+          </div>
+          <div class="kpi-strip-item">
+            <strong>100%</strong>
+            <span>Trazabilidad de evidencias y constancia PDF</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-badge">Flujo Cero Fricción</span>
+          <h2>¿Cómo funciona ReclAI en 3 pasos?</h2>
+          <p>Eliminamos los formularios interminables para el cliente y la clasificación manual para el equipo de soporte.</p>
+        </div>
+
+        <div class="steps-grid-3">
+          <article class="step-card">
+            <div class="step-number">01</div>
+            <h3>Expresión Natural Multimodal</h3>
+            <p>
+              El consumidor relata su problema enviando una <strong>nota de voz</strong>, escribiendo en texto libre o subiendo una foto de su boleta o producto dañado.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">02</div>
+            <h3>Estructuración y OCR con IA</h3>
+            <p>
+              Nuestro motor transcribe el audio, extrae montos y números de pedido del comprobante mediante OCR y sintetiza los hechos objetivos y la pretensión.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">03</div>
+            <h3>Semaforización y Cierre B2B</h3>
+            <p>
+              La empresa recibe el ticket priorizado por riesgo de vencimiento SLA (Rojo, Ámbar, Verde) junto con un borrador de respuesta empático listo para aprobar.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="consulta-rapida" class="tracking-section">
-      <div class="container tracking-box">
-        <div>
-          <h2>Consulta rápida de estado</h2>
-          <p>Ingresa tu código único de seguimiento (ej. <code>#REC-2026-001</code>) sin necesidad de iniciar sesión.</p>
+    <section id="beneficios" class="section-block">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-badge">Ecosistema B2B2C</span>
+          <h2>Una experiencia diseñada para ambas partes</h2>
         </div>
-        <form class="tracking-form" id="publicTrackingForm">
-          <label for="publicTicketInput" class="sr-only">Código de seguimiento</label>
-          <input type="text" id="publicTicketInput" placeholder="#REC-2026-001" required>
-          <button type="submit" class="btn btn-primary">Consultar</button>
-        </form>
-        <div id="publicTrackingResult" class="tracking-result" aria-live="polite"></div>
+
+        <div class="solutions-grid-2">
+          <article class="solution-card">
+            <div class="solution-header">
+              <span class="solution-tag">Portal Consumidor · B2C</span>
+              <h3>Para Personas y Clientes</h3>
+              <p>Presenta tu reclamo en menos de 2 minutos y haz seguimiento transparente.</p>
+            </div>
+            <ul class="check-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Inicio inmediato en modo visitante sin crear contraseñas complejas.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Grabación de notas de voz y lectura automática de boletas con OCR.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Código único de rastreo (<code>#REC-2026-XXX</code>) y línea de tiempo en vivo.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Descarga instantánea de Constancia Oficial en PDF con respaldo legal.</span>
+              </li>
+            </ul>
+            <a href="plataforma.html" class="btn btn-outline full-width">Abrir Portal Cliente (B2C) →</a>
+          </article>
+
+          <article class="solution-card solution-card-featured">
+            <div class="solution-header">
+              <span class="solution-tag tag-teal">Portal Corporativo · B2B</span>
+              <h3>Para Empresas y Equipos CX</h3>
+              <p>Automatiza la clasificación, prioriza urgencias y responde con empatía.</p>
+            </div>
+            <ul class="check-list">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Bandeja semaforizada según el plazo legal de 15 días hábiles de INDECOPI.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Resumen ejecutivo objetivo generado por IA y nivel de frustración detectado.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Aislamiento automático de la pretensión y del monto económico reclamado.</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Generador asistido de respuestas en tono Empático, Formal o Técnico-Legal.</span>
+              </li>
+            </ul>
+            <a href="plataforma.html?portal=b2b" class="btn btn-primary full-width">Abrir Portal Empresa (B2B) →</a>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="faq" class="info-section">
-      <div class="container faq-container">
-        <div class="section-center-header">
+    <section id="faq" class="section-block section-alt">
+      <div class="container faq-wrapper">
+        <div class="section-header-center">
+          <span class="section-badge">Centro de Ayuda</span>
           <h2>Preguntas Frecuentes</h2>
+          <p>Todo lo que necesitas saber sobre el funcionamiento y respaldo legal de ReclAI.</p>
         </div>
-        <details class="faq-item">
-          <summary>¿Tiene validez legal frente al Libro de Reclamaciones?</summary>
-          <p>Sí. ReclAI estructura los datos obligatorios exigidos por el Código de Protección y Defensa del Consumidor (Ley N° 29571) y controla el plazo máximo de 15 días hábiles.</p>
-        </details>
-        <details class="faq-item">
-          <summary>¿Qué pasa si la empresa aún no está afiliada a ReclAI?</summary>
-          <p>Puedes registrar tu reclamo igual. El sistema genera una notificación formal al canal de contacto de la empresa y guarda tu constancia con fecha y hora.</p>
-        </details>
-        <details class="faq-item">
-          <summary>¿La IA modifica lo que yo dije en mi reclamo?</summary>
-          <p>No. La IA genera un resumen ejecutivo para agilizar la atención del agente, pero siempre conserva tu mensaje original y tus evidencias adjuntas intactas.</p>
-        </details>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>¿Los reclamos registrados en ReclAI tienen validez legal frente a INDECOPI?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              Sí. ReclAI estructura automáticamente todos los campos exigidos por el Reglamento del Libro de Reclamaciones del Código de Protección y Defensa del Consumidor (Ley N° 29571) y computa el plazo legal máximo de 15 días hábiles improrrogables para la respuesta de la empresa.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Qué ocurre si la empresa a la que quiero reclamar aún no está afiliada?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              Puedes registrar tu reclamo de todas formas. El sistema te permite ingresar el nombre comercial y un canal de contacto (correo o teléfono) de la empresa no afiliada para notificarle tu caso y emitir tu constancia oficial con fecha y hora exacta.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿La Inteligencia Artificial altera o borra lo que yo escribí o dije en mi audio?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              No. La IA genera un resumen ejecutivo objetivo para que el gestor entienda el caso en segundos sin sesgo emocional, pero tu mensaje original, transcripción de voz y fotografías adjuntas se conservan íntegros en el historial del expediente.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Tiene algún costo presentar un reclamo como consumidor?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              Ninguno. El uso de ReclAI es completamente gratuito para los consumidores finales. Nuestro modelo de negocio es SaaS B2B para empresas que desean modernizar y agilizar su atención al cliente.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo puedo consultar el estado de mi reclamo después de enviarlo?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              Al confirmar tu reclamo recibes un código único (por ejemplo, <code>#REC-2026-001</code>). Puedes ingresarlo en el módulo de Consulta Rápida de la plataforma sin iniciar sesión, o ver la línea de tiempo detallada en la pestaña "Mis Reclamos".
+            </div>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <div class="brand">
-          <span class="brand-icon" aria-hidden="true">✦</span>
-          <span class="brand-name">ReclAI</span>
-        </div>
-        <p class="text-muted">Plataforma Inteligente de Transformación y Estructuración de Feedback de Usuario.</p>
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <a href="#inicio" class="brand">
+          <span class="brand-logo-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+            </svg>
+          </span>
+          <span class="brand-name">Recl<span class="text-teal">AI</span></span>
+        </a>
+        <p>Plataforma Inteligente de Transformación y Estructuración de Feedback de Usuario. Proyecto de Ingeniería de Sistemas de Información - UPC.</p>
       </div>
       <div class="footer-links">
-        <a href="#inicio">Nosotros</a>
-        <a href="#como-funciona">Soluciones</a>
-        <a href="#workspace-demo">Empresas</a>
-        <a href="#faq">Política de Privacidad</a>
+        <a href="#nosotros">Sobre ReclAI</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#faq">Preguntas Frecuentes</a>
+        <a href="plataforma.html">Portal Cliente (B2C)</a>
+        <a href="plataforma.html?portal=b2b">Portal Empresa (B2B)</a>
       </div>
     </div>
   </footer>
 
-  <div class="modal-backdrop hidden" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modalTitle">Título del Modal</h3>
-        <button type="button" class="btn-icon" id="closeModalBtn" aria-label="Cerrar ventana">✕</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-
-  <!-- Toast de notificaciones (Retroalimentación inmediata al usuario) -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-
   <script src="../js/main.js"></script>
 </body>
 </html>
