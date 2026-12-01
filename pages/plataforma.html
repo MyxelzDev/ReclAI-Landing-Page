@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ReclAI - Plataforma funcional B2B2C de gestión de reclamos con IA Multimodal (30 Historias de Usuario).">
-  <title>Plataforma ReclAI | Gestión Inteligente de Reclamos (B2B2C)</title>
+  <meta name="description" content="ReclAI - Paso 2: Plataforma funcional B2B2C de gestión de reclamos con IA Multimodal.">
+  <title>Plataforma B2B2C | ReclAI</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2309846a'/><path d='M16 6l2.6 6.8L25 15l-6.4 2.2L16 24l-2.6-6.8L7 15l6.4-2.2z' fill='white'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,9 +33,9 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Navegación de plataforma">
         <a href="index.html">← Volver al Inicio</a>
-        <a href="#buscador-empresas">Buscar Empresa</a>
-        <a href="#workspace-demo">Plataforma B2B2C</a>
-        <a href="#consulta-rapida">Seguimiento Público</a>
+        <a href="buscar-empresa.html">Buscar Empresa</a>
+        <a href="plataforma.html" class="active" aria-current="page">Plataforma B2B2C</a>
+        <a href="seguimiento.html">Seguimiento Público</a>
       </nav>
 
       <div class="nav-actions">
@@ -48,62 +48,30 @@
   </header>
 
   <main id="main-content">
-    <section id="buscador-empresas" class="platform-search-hero">
-      <div class="container platform-search-container">
-        <span class="section-badge">IA Multimodal · Cero Fricción</span>
-        <h1>Selecciona la empresa para iniciar tu reclamo</h1>
-        <p class="platform-subtitle">
-          Cuéntanos qué pasó con una nota de voz, texto libre o una foto. Sin formularios rígidos ni lenguaje legal complicado.
-        </p>
-
-        <div class="search-widget" role="search">
-          <label for="companySearchInput" class="sr-only">Buscar empresa para reclamar</label>
-          <div class="search-bar-row">
-            <svg class="search-field-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            <input
-              type="text"
-              id="companySearchInput"
-              placeholder="Ingresa el nombre de la empresa (Ej. El Rey de la Papa)..."
-              autocomplete="off"
-              aria-describedby="searchHint"
-            >
-            <button type="button" class="btn btn-primary" id="searchBtn">Buscar</button>
-          </div>
-          <small id="searchHint" class="search-hint">Ingresa al menos 3 caracteres para filtrar empresas afiliadas.</small>
-
-          <div id="companyResults" class="company-results-list" aria-live="polite"></div>
-
-          <div class="unregistered-bar">
-            <span>¿No encuentras la empresa en el directorio?</span>
-            <button type="button" class="link-action-btn" id="openUnregisteredModal">
-              Registrar reclamo a empresa nueva +
-            </button>
-          </div>
-        </div>
-
-        <div class="trust-pills-row">
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            Cumple normativa INDECOPI (Ley N° 29571)
-          </span>
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Respuesta máx. 15 días hábiles
-          </span>
-          <span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            Datos protegidos (Ley N° 29733)
-          </span>
-        </div>
+    <div class="flow-continuity-bar">
+      <div class="container flow-steps-nav" aria-label="Progreso de la plataforma">
+        <a href="buscar-empresa.html" class="flow-step-pill done">
+          <span class="flow-num">✓</span>
+          <span>Buscar Empresa</span>
+        </a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a href="plataforma.html" class="flow-step-pill active">
+          <span class="flow-num">2</span>
+          <span>Plataforma B2B2C</span>
+        </a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a href="seguimiento.html" class="flow-step-pill">
+          <span class="flow-num">3</span>
+          <span>Seguimiento Público</span>
+        </a>
       </div>
-    </section>
+    </div>
 
     <section id="workspace-demo" class="workspace-section">
       <div class="container">
         <div class="workspace-header">
           <div>
+            <span class="section-badge">Paso 2 de 3 · Guardado automático activo</span>
             <h2>Espacio de Trabajo ReclAI (B2B2C)</h2>
             <p>Registra un reclamo multimodal como consumidor o gestiónalo con IA y semáforo SLA como empresa.</p>
           </div>
@@ -144,6 +112,7 @@
                   </svg>
                 </button>
                 <span class="company-pill" id="selectedCompanyLabel">Empresa: El Rey de la Papa S.A.C.</span>
+                <a href="buscar-empresa.html" class="link-action-btn">Cambiar empresa</a>
               </div>
               <button type="button" class="btn btn-sm btn-outline" id="resetChatBtn">Reiniciar chat</button>
             </div>
@@ -370,21 +339,11 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="consulta-rapida" class="public-tracking-section">
-      <div class="container tracking-panel">
-        <div class="tracking-info">
-          <h2>Consulta pública de estado</h2>
-          <p>Ingresa tu código único de seguimiento (ej. <code>#REC-2026-001</code>) sin necesidad de iniciar sesión.</p>
+        <div class="page-continuity-footer">
+          <a href="buscar-empresa.html" class="btn btn-outline">← Paso 1: Buscar otra Empresa</a>
+          <a href="seguimiento.html" class="btn btn-primary">Paso 3: Ir a Seguimiento Público →</a>
         </div>
-        <form class="tracking-search-form" id="publicTrackingForm">
-          <label for="publicTicketInput" class="sr-only">Código de seguimiento</label>
-          <input type="text" id="publicTicketInput" placeholder="#REC-2026-001" required>
-          <button type="submit" class="btn btn-primary">Consultar</button>
-        </form>
-        <div id="publicTrackingResult" class="tracking-output" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -403,8 +362,9 @@
         <p>Plataforma Inteligente de Transformación y Estructuración de Feedback de Usuario.</p>
       </div>
       <div class="footer-links">
-        <a href="index.html#nosotros">Sobre ReclAI</a>
-        <a href="index.html#como-funciona">Cómo funciona</a>
+        <a href="buscar-empresa.html">Buscar Empresa</a>
+        <a href="plataforma.html">Plataforma B2B2C</a>
+        <a href="seguimiento.html">Seguimiento Público</a>
         <a href="index.html#faq">Preguntas Frecuentes</a>
       </div>
     </div>

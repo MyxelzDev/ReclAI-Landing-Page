@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ReclAI - Paso 3: Consulta pública del estado de tu reclamo con código de seguimiento.">
+  <title>Seguimiento Público | ReclAI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2309846a'/><path d='M16 6l2.6 6.8L25 15l-6.4 2.2L16 24l-2.6-6.8L7 15l6.4-2.2z' fill='white'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Volver al inicio de ReclAI">
+        <span class="brand-logo-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+          </svg>
+        </span>
+        <span class="brand-name">Recl<span class="text-teal">AI</span></span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación de plataforma">
+        <a href="index.html">← Volver al Inicio</a>
+        <a href="buscar-empresa.html">Buscar Empresa</a>
+        <a href="plataforma.html">Plataforma B2B2C</a>
+        <a href="seguimiento.html" class="active" aria-current="page">Seguimiento Público</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="welcomeUserPill" class="user-session-pill hidden"></span>
+        <a href="plataforma.html" class="btn btn-outline btn-sm">Ir a Plataforma B2B2C</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="flow-continuity-bar">
+      <div class="container flow-steps-nav" aria-label="Progreso de la plataforma">
+        <a href="buscar-empresa.html" class="flow-step-pill done">
+          <span class="flow-num">✓</span>
+          <span>Buscar Empresa</span>
+        </a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a href="plataforma.html" class="flow-step-pill done">
+          <span class="flow-num">✓</span>
+          <span>Plataforma B2B2C</span>
+        </a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a href="seguimiento.html" class="flow-step-pill active">
+          <span class="flow-num">3</span>
+          <span>Seguimiento Público</span>
+        </a>
+      </div>
+    </div>
+
+    <section id="consulta-rapida" class="public-tracking-section">
+      <div class="container">
+        <div class="tracking-panel">
+          <div class="tracking-info">
+            <span class="section-badge">Paso 3 de 3 · Consulta Pública (HU-33)</span>
+            <h2>Consulta pública de estado</h2>
+            <p>Ingresa tu código único de seguimiento (ej. <code>#REC-2026-001</code>) sin necesidad de iniciar sesión. Los cambios realizados en el Portal B2B2C se reflejan aquí al instante.</p>
+          </div>
+
+          <form class="tracking-search-form" id="publicTrackingForm">
+            <label for="publicTicketInput" class="sr-only">Código de seguimiento</label>
+            <input type="text" id="publicTicketInput" placeholder="#REC-2026-001" required>
+            <button type="submit" class="btn btn-primary">Consultar</button>
+          </form>
+
+          <div class="quick-codes-bar" id="quickTicketCodes"></div>
+
+          <div id="publicTrackingResult" class="tracking-output" aria-live="polite"></div>
+
+          <div class="page-continuity-footer">
+            <a href="plataforma.html" class="btn btn-outline">← Volver a Plataforma B2B2C</a>
+            <a href="buscar-empresa.html" class="btn btn-primary">Registrar Nuevo Reclamo →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <a href="index.html" class="brand">
+          <span class="brand-logo-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+            </svg>
+          </span>
+          <span class="brand-name">Recl<span class="text-teal">AI</span></span>
+        </a>
+        <p>Plataforma Inteligente de Transformación y Estructuración de Feedback de Usuario.</p>
+      </div>
+      <div class="footer-links">
+        <a href="buscar-empresa.html">Buscar Empresa</a>
+        <a href="plataforma.html">Plataforma B2B2C</a>
+        <a href="seguimiento.html">Seguimiento Público</a>
+        <a href="index.html#faq">Preguntas Frecuentes</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="../js/main.js"></script>
+</body>
+</html>

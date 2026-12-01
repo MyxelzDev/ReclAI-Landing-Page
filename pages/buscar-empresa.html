@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ReclAI - Paso 1: Busca la empresa afiliada o registra una nueva para iniciar tu reclamo.">
+  <title>Buscar Empresa | ReclAI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2309846a'/><path d='M16 6l2.6 6.8L25 15l-6.4 2.2L16 24l-2.6-6.8L7 15l6.4-2.2z' fill='white'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Volver al inicio de ReclAI">
+        <span class="brand-logo-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+          </svg>
+        </span>
+        <span class="brand-name">Recl<span class="text-teal">AI</span></span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación de plataforma">
+        <a href="index.html">← Volver al Inicio</a>
+        <a href="buscar-empresa.html" class="active" aria-current="page">Buscar Empresa</a>
+        <a href="plataforma.html">Plataforma B2B2C</a>
+        <a href="seguimiento.html">Seguimiento Público</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span id="welcomeUserPill" class="user-session-pill hidden"></span>
+        <a href="plataforma.html?portal=b2b" class="btn btn-outline btn-sm">Ir a Portal Empresa</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="flow-continuity-bar">
+      <div class="container flow-steps-nav" aria-label="Progreso de la plataforma">
+        <a href="buscar-empresa.html" class="flow-step-pill active">
+          <span class="flow-num">1</span>
+          <span>Buscar Empresa</span>
+        </a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a href="plataforma.html" class="flow-step-pill">
+          <span class="flow-num">2</span>
+          <span>Plataforma B2B2C</span>
+        </a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a href="seguimiento.html" class="flow-step-pill">
+          <span class="flow-num">3</span>
+          <span>Seguimiento Público</span>
+        </a>
+      </div>
+    </div>
+
+    <section id="buscador-empresas" class="platform-search-hero">
+      <div class="container platform-search-container">
+        <span class="section-badge">Paso 1 de 3 · IA Multimodal · Cero Fricción</span>
+        <h1>Selecciona la empresa para iniciar tu reclamo</h1>
+        <p class="platform-subtitle">
+          Cuéntanos qué pasó con una nota de voz, texto libre o una foto. Sin formularios rígidos ni lenguaje legal complicado.
+        </p>
+
+        <div id="savedDraftNotice" class="continuity-notice hidden">
+          <div>
+            <strong>Tienes una sesión activa:</strong>
+            <span id="savedDraftCompanyText"></span>
+          </div>
+          <a href="plataforma.html" class="btn btn-primary btn-sm">Continuar en Plataforma B2B2C →</a>
+        </div>
+
+        <div class="search-widget" role="search">
+          <label for="companySearchInput" class="sr-only">Buscar empresa para reclamar</label>
+          <div class="search-bar-row">
+            <svg class="search-field-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="text"
+              id="companySearchInput"
+              placeholder="Ingresa el nombre de la empresa (Ej. El Rey de la Papa)..."
+              autocomplete="off"
+              aria-describedby="searchHint"
+            >
+            <button type="button" class="btn btn-primary" id="searchBtn">Buscar</button>
+          </div>
+          <small id="searchHint" class="search-hint">Ingresa al menos 3 caracteres para filtrar empresas afiliadas.</small>
+
+          <div id="companyResults" class="company-results-list" aria-live="polite"></div>
+
+          <div class="unregistered-bar">
+            <span>¿No encuentras la empresa en el directorio?</span>
+            <button type="button" class="link-action-btn" id="openUnregisteredModal">
+              Registrar reclamo a empresa nueva +
+            </button>
+          </div>
+        </div>
+
+        <div class="trust-pills-row">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Cumple normativa INDECOPI (Ley N° 29571)
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Respuesta máx. 15 días hábiles
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Datos protegidos (Ley N° 29733)
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <a href="index.html" class="brand">
+          <span class="brand-logo-box" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+            </svg>
+          </span>
+          <span class="brand-name">Recl<span class="text-teal">AI</span></span>
+        </a>
+        <p>Plataforma Inteligente de Transformación y Estructuración de Feedback de Usuario.</p>
+      </div>
+      <div class="footer-links">
+        <a href="buscar-empresa.html">Buscar Empresa</a>
+        <a href="plataforma.html">Plataforma B2B2C</a>
+        <a href="seguimiento.html">Seguimiento Público</a>
+        <a href="index.html#faq">Preguntas Frecuentes</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">Título del Modal</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="../js/main.js"></script>
+</body>
+</html>
